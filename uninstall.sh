@@ -1,15 +1,14 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # ============================================================
 # 🦅 OpenClaw Full Auto Installer — Uninstaller
-# Usage: ./uninstall.sh
+# Usage: curl -sSL https://raw.githubusercontent.com/dikurdikur/openclaw-full-auto-installer/main/uninstall.sh | bash
 # ============================================================
-
 set -e
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'; CYAN='\033[0;36m'; NC='\033[0m'
 
 echo -e "${CYAN}"
 echo "  ╔══════════════════════════════════════════════════════╗"
-echo "  ║       🦅 OpenClaw Full Uninstaller                  ║"
+echo "  ║       🦅 OpenClaw Uninstaller                       ║"
 echo "  ╚══════════════════════════════════════════════════════╝"
 echo -e "${NC}"
 
