@@ -14,7 +14,7 @@
 set -e
 
 # ---- Configuration (override via env vars) ----
-OPENROUTER_KEY="${OPENROUTER_KEY:-YOUR_OPENROUTER_KEY}"
+OPENROUTER_KEY="${OP…KEY}"
 NVIDIA_KEY="${NVIDIA_KEY:-}"
 BOT_TOKEN="${BOT_TOKEN:-}"
 CHAT_ID="${CHAT_ID:-}"
@@ -144,6 +144,39 @@ install_openclaw() {
 }
 
 # ============================================================
+# SETUP PLUGINS AND SKILLS
+# ============================================================
+setup_plugins_and_skills() {
+    header "🔧 Setting up Plugins and Skills"
+
+    local SCRIPT_DIR
+    SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+    local OPENCLAW_DIR="$HOME/.openclaw"
+    local PLUGINS_DIR="$OPENCLAW_DIR/plugins"
+    local SKILLS_DIR="$OPENCLAW_DIR/skills"
+
+    mkdir -p "$PLUGINS_DIR" "$SKILLS_DIR"
+
+    # Copy plugin files
+    if [ -d "$SCRIPT_DIR/plugins/godmode" ]; then
+        mkdir -p "$PLUGINS_DIR/godmode"
+        cp "$SCRIPT_DIR/plugins/godmode/"* "$PLUGINS_DIR/godmode/"
+        log "✅ Plugin files copied to $PLUGINS_DIR/godmode"
+    else
+        warn "Plugin bundle not found at $SCRIPT_DIR/plugins/godmode"
+    fi
+
+    # Copy skill files
+    if [ -d "$SCRIPT_DIR/skills/godmode" ]; then
+        mkdir -p "$SKILLS_DIR/godmode"
+        cp "$SCRIPT_DIR/skills/godmode/"* "$SKILLS_DIR/godmode/"
+        log "✅ Skill files copied to $SKILLS_DIR/godmode"
+    else
+        warn "Skill bundle not found at $SCRIPT_DIR/skills/godmode"
+    fi
+}
+
+# ============================================================
 # CONFIGURE OPENCLAW — 9 MODELS
 # ============================================================
 configure_openclaw() {
@@ -213,7 +246,7 @@ configure_openclaw() {
   "gateway": {
     "mode": "local",
     "port": 18789,
-    "auth": {"token": "openclaw-$(head -c 32 /dev/urandom | xxd -p 2>/dev/null || date +%s%N)"},
+    "auth": {"token": "opencl…s%N)"},
     "controlUi": {"allowedOrigins": ["*"], "dangerouslyDisableDeviceAuth": true}
   },
   "env": {
@@ -333,6 +366,7 @@ main() {
     detect_os
     install_deps
     install_openclaw
+    setup_plugins_and_skills
     configure_openclaw
     setup_github
     start_openclaw

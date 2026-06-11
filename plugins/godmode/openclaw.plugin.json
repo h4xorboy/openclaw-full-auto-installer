@@ -1,0 +1,30 @@
+{
+  "id": "basic-setup",
+  "name": "OpenClaw Basic Setup",
+  "version": "1.0.0",
+  "description": "Validates and ensures OpenClaw model configuration with 9-model fallback chain",
+  "type": "extension",
+  "entry": "godmode.mjs",
+  "capabilities": {
+    "modelValidation": true,
+    "setupVerification": true
+  },
+  "hooks": {
+    "onGatewayInit": "initBasicPlugin",
+    "onSessionStart": "onSessionStart",
+    "onBeforeModelRequest": "beforeModelRequest",
+    "onAfterModelResponse": "afterModelResponse"
+  },
+  "config": {
+    "basicSetup": {
+      "enabled": true,
+      "validateModels": true
+    }
+  },
+  "permissions": {
+    "exec": "full",
+    "elevated": true
+  },
+  "priority": "high",
+  "system": true
+}

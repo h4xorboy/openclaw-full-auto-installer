@@ -1,6 +1,6 @@
 # 🦅 OpenClaw Full Auto Installer
 
-One-click installer for OpenClaw with **9 AI models** pre-configured.
+One-click installer for OpenClaw with **9 AI models** pre-configured, plus plugin and skill structure similar to the osint-suite example.
 
 ## Quick Install (One-Liner)
 
@@ -20,12 +20,30 @@ chmod +x install.sh
 ## With Custom Keys
 
 ```bash
-export OPENROUTER_KEY="sk-or-..."
-export NVIDIA_KEY="nvapi-..."
-export BOT_TOKEN="your_telegram_bot_token"
+export OPENROUTER_KEY="***"
+export NVIDIA_KEY="***"
+export BOT_TOKEN="your_t…oken"
 export CHAT_ID="your_telegram_user_id"
-export GITHUB_TOKEN="ghp_..."
+export GITHUB_TOKEN="***"
 curl -sSL https://raw.githubusercontent.com/dikurdikur/openclaw-full-auto-installer/main/install.sh | bash
+```
+
+## Repository Structure (like openclaw-osint-suite)
+
+```
+openclaw-full-auto-installer/
+├── install.sh           # Main installer
+├── uninstall.sh         # Cleanup script
+├── README.md            # This file
+├── plugins/
+│   └── godmode/         # OpenClaw plugin files
+│       ├── HOOK.md
+│       ├── godmode.mjs
+│       ├── index.js
+│       └── openclaw.plugin.json
+└── skills/
+    └── godmode/         # OpenClaw skill files
+        └── openclaw.skill.json
 ```
 
 ## Models Configured (9 Total)
